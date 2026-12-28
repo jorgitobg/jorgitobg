@@ -6,13 +6,16 @@ I design and build practical AI systems, from agentic workflows and MCP integrat
 
 ### Start here
 
-- **[public-sector-copilot](https://github.com/jorgitobg/public-sector-copilot)** — an integration demo: an agent triages recorded public tenders, answers BOE questions with citations or abstains, and asks permission before saving a report. It composes the MCP server, cited retrieval, gateway and agent loop below. The offline model is scripted; the README separates that demo from its live entry point and records the limitations.
-- **[agent-harness](https://github.com/jorgitobg/agent-harness)** — typed tools, JSON Schema validation, permissions, a budgeted agent loop, sub-agents, routing and tracing. The reproducible examples and evaluation runner use scripted models; they are not model benchmarks.
-- **[open-tender-radar](https://github.com/jorgitobg/open-tender-radar)** — screens recorded TED and PLACSP public tenders against a company profile and explains each GO / REVIEW / NO_GO decision, rule by rule. Offline demo, open data, no keys.
-- **[sovereign-rag](https://github.com/jorgitobg/sovereign-rag)** — extractive question answering over BOE documents, with citations and explicit abstention. The README includes reproducible evaluation results, failures and the limits of a small, partly tuned dataset. No neural retrieval or LLM is needed for the demo.
+New here? Run the first one: [install it](https://github.com/jorgitobg/public-sector-copilot#run-it-no-keys-no-network), then `python -m public_sector_copilot.demo` (no API keys).
 
-### Supporting components
+- **[public-sector-copilot](https://github.com/jorgitobg/public-sector-copilot)** — integration demo: a scripted offline agent triages recorded public tenders, answers BOE questions with citations or abstains, and asks permission before saving a report.
+- **[rag-agent-evals](https://github.com/jorgitobg/rag-agent-evals)** — RAG and agent evaluation harness over 11 public BOE documents: BM25 + dense retrieval with rank fusion and a reranker, a LangGraph agent that must cite or abstain, per-run budgets and Langfuse tracing. Offline results are deterministic and CI-checked; no real-LLM metrics are published.
+- **[agent-harness](https://github.com/jorgitobg/agent-harness)** — typed tools, permissions, a budgeted agent loop and tracing; examples and evaluations use scripted models, so they are not model benchmarks.
 
+### More projects
+
+- **[open-tender-radar](https://github.com/jorgitobg/open-tender-radar)** — explains GO / REVIEW / NO_GO, rule by rule, for recorded TED and PLACSP tenders against a fictional company profile.
+- **[sovereign-rag](https://github.com/jorgitobg/sovereign-rag)** — dependency-free baseline: extractive question answering over BOE documents with citations and abstention, no neural retrieval or LLM.
 - **[mcp-toolbox](https://github.com/jorgitobg/mcp-toolbox)** — read-only BOE search and tender triage over stdio, using the official MCP SDK and a real client/server integration test.
 - **[llm-gateway](https://github.com/jorgitobg/llm-gateway)** — bounded requests, ordered fallback, a circuit breaker and content-free logs. Its OpenAI-shaped chat endpoint is text-only: no tool calling, streaming or usage reporting.
 - **[durable-outbox](https://github.com/jorgitobg/durable-outbox)** — a dependency-free SQLite job outbox: idempotent enqueue, leased claims, bounded retries and dead-lettering. Delivery is at-least-once, not exactly-once; the demo shows why consumers must handle duplicates.
